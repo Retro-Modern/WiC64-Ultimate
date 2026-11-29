@@ -6,8 +6,9 @@
 # HTTPS, TCP, Zeit ...) wie die WiC64-Firmware 2.x und schickt die Antwort
 # zurueck. Das Netz kommt vom Linux des MiSTer (LAN oder WLAN).
 #
-# Aktiv nur, solange der C64-Kern laeuft (/tmp/CORENAME = C64) und im Menue
-# kein UART-Modus (Modem, MIDI ...) eingestellt ist.
+# Aktiv nur, solange der C64-Kern laeuft (/tmp/RBFNAME = C64, auch bei einer
+# .mgl mit eigenem setname) und im Menue kein UART-Modus (Modem, MIDI ...)
+# eingestellt ist.
 #
 # Befehlssatz nach der WiC64-Firmware (github.com/WiC64-Team/wic64-firmware,
 # BSD-2-Clause, Henning Liebenau), dazu die PORT64-Erweiterungen $33-$43, wie
@@ -1289,14 +1290,30 @@ def dtr_toggle(fd):
     fcntl.ioctl(fd, termios.TIOCMSET, struct.pack("i", v))
 
 
+CORE_FILES = ("/tmp/RBFNAME", "/tmp/CORENAME")
+UARTMODE_GLOB = "/tmp/uartmode[1-9]"
+
+
+def core_name():
+    """Name des laufenden Kerns.
+
+    RBFNAME ist der Name, den der Kern selbst meldet; er bleibt "C64", auch
+    wenn eine .mgl mit <setname> geladen wurde (dann steht in CORENAME der
+    setname, z. B. "C64_WiC"). CORENAME nur, falls RBFNAME fehlt."""
+    for f in CORE_FILES:
+        try:
+            name = open(f).read().strip()
+        except OSError:
+            continue
+        if name:
+            return name
+    return ""
+
+
 def core_active():
-    try:
-        name = open("/tmp/CORENAME").read().strip()
-    except OSError:
+    if core_name() != "C64":
         return False
-    if name != "C64":
-        return False
-    return not glob.glob("/tmp/uartmode[1-9]")
+    return not glob.glob(UARTMODE_GLOB)
 
 
 def run_link(fd, flush_fn, wic, active=lambda: True, stop=None):

@@ -9,9 +9,9 @@
 
 import os, shutil, sys, zipfile
 
-FASSUNG = "1.1"
+FASSUNG = "1.2"
 KERN_DATUM = "20261120"          # Stand des Kerns (Name der .rbf)
-ZIP_DATUM = (2026, 11, 21, 12, 0, 0)
+ZIP_DATUM = (2026, 11, 29, 12, 0, 0)
 HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HIER)
 ZIEL = os.path.join(REPO, "release", "mister-" + FASSUNG)

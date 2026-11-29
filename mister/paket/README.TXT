@@ -1,4 +1,4 @@
-WiC64 for the MiSTer C64 core - version 1.1 (2026-11-21)
+WiC64 for the MiSTer C64 core - version 1.2 (2026-11-29)
 Retro-Modern - https://retro-modern.net
 
 A WiC64 on the user port of the MiSTer C64 core, no extra hardware. The
@@ -35,12 +35,17 @@ SETUP
 
 The service only acts while the C64 core is running; other cores are not
 affected. If a UART mode is set (modem, MIDI ...), it stays out of the way.
+The core is recognised by its own name, so it also works when you load it
+through an .mgl file with your own <setname> (for a separate configuration).
 
 Try it: load the WiC64 launcher from https://wic64.net (portal with SID
 radio and programs), or the WiC64 Control Center.
 
 Remove: Scripts > wic64_entfernen. Delete the core and Scripts/.config/wic64
 by hand if you like.
+
+From 1.1 to 1.2: copy the new package (or run update_all), then restart
+the MiSTer or run wic64_einrichten once, so the new service is running.
 
 From 1.0 to 1.1: copy the new package and run wic64_einrichten once more.
 It moves the service and its settings; the old folder linux/wic64 can be

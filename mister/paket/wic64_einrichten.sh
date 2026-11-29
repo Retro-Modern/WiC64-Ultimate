@@ -1,5 +1,5 @@
 #!/bin/sh
-# WiC64 fuer den C64-Kern - einrichten / set up (Fassung 1.1)
+# WiC64 fuer den C64-Kern - einrichten / set up (Fassung 1.2)
 # Retro-Modern - https://retro-modern.net
 #
 # Traegt den WiC64-Dienst in /media/fat/linux/user-startup.sh ein und startet

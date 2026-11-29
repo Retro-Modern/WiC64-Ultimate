@@ -386,6 +386,35 @@ def main():
     s, d = c64_request(f, "R", 0xFE, b"NEU")
     check("nach Abbruch", s == 0 and d == b"NEU", d)
 
+    # Kernerkennung: .mgl mit <setname> aendert CORENAME, nicht RBFNAME
+    import tempfile
+    tmp = tempfile.mkdtemp()
+    rbf, core = os.path.join(tmp, "RBFNAME"), os.path.join(tmp, "CORENAME")
+    alt = wic64d.CORE_FILES, wic64d.UARTMODE_GLOB
+    wic64d.CORE_FILES = (rbf, core)
+    wic64d.UARTMODE_GLOB = os.path.join(tmp, "uartmode[1-9]")
+
+    def kern(r, c):
+        for pfad, wert in ((rbf, r), (core, c)):
+            if wert is None:
+                if os.path.exists(pfad):
+                    os.remove(pfad)
+            else:
+                open(pfad, "w").write(wert + "\n")
+        return wic64d.core_active()
+
+    check("Kern C64", kern("C64", "C64"))
+    check("Kern C64 mit setname", kern("C64", "C64_WiC"))
+    check("anderer Kern", not kern("Minimig", "Minimig"))
+    check("anderer Kern mit setname C64", not kern("MERIDIAN", "C64"))
+    check("ohne RBFNAME: CORENAME", kern(None, "C64"))
+    check("ohne RBFNAME: setname", not kern(None, "C64_WiC"))
+    check("ohne beide", not kern(None, None))
+    kern("C64", "C64_WiC")
+    open(os.path.join(tmp, "uartmode2"), "w").close()
+    check("UART-Modus an", not wic64d.core_active())
+    wic64d.CORE_FILES, wic64d.UARTMODE_GLOB = alt
+
     stop.set()
     print("BESTANDEN" if fails == 0 else "%d FEHLER" % fails)
     return fails

@@ -1,4 +1,4 @@
-WiC64 fuer den C64-Kern des MiSTer - Fassung 1.1 (21.11.2026)
+WiC64 fuer den C64-Kern des MiSTer - Fassung 1.2 (29.11.2026)
 Retro-Modern - https://retro-modern.net
 
 Eine WiC64 am Userport des MiSTer-C64-Kerns, ohne Zusatzhardware. Der Kern
@@ -36,12 +36,19 @@ EINRICHTEN
 Der Dienst tut nur etwas, solange der C64-Kern laeuft. Andere Kerne merken
 nichts von ihm. Ist ein UART-Modus eingestellt (Modem, MIDI ...), haelt er
 sich heraus.
+Der Dienst erkennt den Kern an dessen eigenem Namen. Er arbeitet deshalb
+auch, wenn der Kern ueber eine .mgl-Datei mit eigenem <setname> geladen wird
+(fuer eine eigene Konfiguration).
 
 Ausprobieren: den WiC64-Launcher von https://wic64.net laden (Portal mit
 SID-Radio und Programmen), oder das WiC64 Control Center.
 
 Entfernen: Scripts > wic64_entfernen. Kern und Ordner Scripts/.config/wic64
 dann von Hand loeschen, wenn gewuenscht.
+
+Von 1.1 auf 1.2: das neue Paket aufspielen (oder update_all), danach den
+MiSTer neu starten oder wic64_einrichten einmal starten, damit der neue
+Dienst laeuft.
 
 Von 1.0 auf 1.1: einfach das neue Paket aufspielen und wic64_einrichten noch
 einmal starten. Es zieht den Dienst samt Einstellungen um; der alte Ordner

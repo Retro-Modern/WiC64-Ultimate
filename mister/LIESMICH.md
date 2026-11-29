@@ -68,8 +68,13 @@ Abschnitt. raw.githubusercontent cacht bis 5 min.
 
 ## Dienst
 
-Arbeitet nur, solange `/tmp/CORENAME` = `C64` ist und kein UART-Modus
+Arbeitet nur, solange `/tmp/RBFNAME` = `C64` ist (seit 1.2; `CORENAME`
+nur, wenn `RBFNAME` fehlt) und kein UART-Modus
 (`/tmp/uartmode1…6`) läuft. Im OSD muss *UART Mode* auf **None** stehen.
+Eine `.mgl` mit `<setname>` (eigene Konfiguration) schreibt den setname nach
+`CORENAME`, `RBFNAME` bleibt der Name aus dem Kern. Bis 1.1 blieb der Dienst
+dann still (Forum64, 29.11.2026; am Test-MiSTer mit `setname` `C64_WiC`
+nachgestellt und mit 1.2 geprüft: Brücke da).
 Einstellungen (Server, Zeitzone, Security-Token, Bearer-Token) in
 `wic64d.json` daneben, nur für root lesbar.
 `WIC64D_LOG=1` protokolliert Anfragen, `=2` zusätzlich jedes Ereignis.
