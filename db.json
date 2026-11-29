@@ -1,12 +1,12 @@
 {
   "v": 1,
   "db_id": "retro-modern/wic64",
-  "timestamp": 1795242253,
+  "timestamp": 1795974458,
   "files": {
     "Scripts/wic64_einrichten.sh": {
-      "hash": "e284c7c92bba947fcb9d4a2e96e5714d",
+      "hash": "af5c919cfb5c084bcc971f3ad037ac07",
       "size": 3496,
-      "url": "https://raw.githubusercontent.com/Retro-Modern/WiC64-Ultimate/db/files/e284c7c92bba947fcb9d4a2e96e5714d/wic64_einrichten.sh"
+      "url": "https://raw.githubusercontent.com/Retro-Modern/WiC64-Ultimate/db/files/af5c919cfb5c084bcc971f3ad037ac07/wic64_einrichten.sh"
     },
     "Scripts/wic64_entfernen.sh": {
       "hash": "0b4c0372ac2edfd7e478a091aaa72281",
@@ -14,9 +14,9 @@
       "url": "https://raw.githubusercontent.com/Retro-Modern/WiC64-Ultimate/db/files/0b4c0372ac2edfd7e478a091aaa72281/wic64_entfernen.sh"
     },
     "Scripts/.config/wic64/wic64d.py": {
-      "hash": "fe7bd1e3afb022146fb1b505cfb2c31b",
-      "size": 54933,
-      "url": "https://raw.githubusercontent.com/Retro-Modern/WiC64-Ultimate/db/files/fe7bd1e3afb022146fb1b505cfb2c31b/wic64d.py"
+      "hash": "354e80d568f3764212f73cf93903623c",
+      "size": 55412,
+      "url": "https://raw.githubusercontent.com/Retro-Modern/WiC64-Ultimate/db/files/354e80d568f3764212f73cf93903623c/wic64d.py"
     },
     "_Computer/C64_WiC64_20261120.rbf": {
       "hash": "e195e3a6098eb73471a7db089b477fd6",
