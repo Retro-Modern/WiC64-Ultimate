@@ -1,7 +1,7 @@
 # WiC64 for Ultimate 64 (Elite II and first generation), C64 Ultimate and MiSTer
 
 WiC64 emulation as a RAM custom firmware (CFW) for the **Ultimate 64 Elite II**
-(firmware 3.15) and the **Commodore C64 Ultimate** (firmware 1.1.0). Programs
+(firmware 3.15) and the **Commodore C64 Ultimate** (firmware 1.1.0 and 1.2.1). Programs
 on the C64 see a WiC64 on the user port; HTTP and HTTPS run over the
 Ultimate's LAN or WLAN. HTTPS is handled by an app on the ESP32-S3 WLAN module.
 Since 15 Nov 2026 there is also a port for the **first-generation Ultimate 64**
@@ -25,6 +25,7 @@ WiC64 firmware 2.4.4 command set and the PORT64 extensions.
 |---|---|---|---|
 | `u64e2/` | Ultimate 64 Elite II, firmware 3.15 | **B5RM3** (Beta 5 + changes below) | built on macOS arm64, tested on hardware |
 | `u64i/` | Ultimate 64 / Elite, **first generation** (Nios II), firmware 3.15a | **B5RM3** (patch against Gideon 3.15a + `u64e2/`) | built on macOS arm64, tested on hardware (LAN, WLAN) |
+| `c64u121/` | C64 Ultimate, **firmware 1.2.1** | **B3**, test version (port of B5RM3) | built on macOS arm64, tested on an Ultimate 64 Elite II running Commodore's firmware 1.2.1 (LAN, WLAN), **not tested on a C64U** (no device here) |
 | `c64u/` | C64 Ultimate, firmware 1.1.0 | **B2RM1** (Beta 2 + `WOLFSSL_ALT_CERT_CHAINS` + reset fix) | built (Ubuntu 24.04 x86_64), **not tested on a C64U** (no device here) |
 | `mister/` | MiSTer, C64 core (MiSTer-devel C64_MiSTer 88354ba) | **1.1** (core patch + bridge + Linux service, Downloader database) | tested on hardware and by Forum64 users |
 | `tests/` | test programs (64tass) and telnet helpers | | |
@@ -36,6 +37,15 @@ WiC64 firmware 2.4.4 command set and the PORT64 extensions.
   `c64u-…` for the C64 Ultimate, `mister-…` for the MiSTer)
 
 Discussion (German): https://www.forum64.de/index.php?thread/167059/
+
+### C64U B3 (firmware 1.2.1)
+
+- B2RM1 and Beta 2 only run with firmware 1.1.0. For 1.2.1 use B3, and B3 only with 1.2.1.
+- HTTPS needs our app in the WLAN module. B3 offers to install it on the first start
+  (once per load). The original app 1.14 is included for going back.
+- WiC64 settings are kept until power-off. B3 writes nothing to the machine's own flash.
+- No Commodore ROMs are included, B3 uses the ones already loaded.
+- The Control Center reports "NOT FOUND" with parallel cable Kernals such as DolphinDOS.
 
 ### Changes since Beta 5 (U64E2)
 
@@ -79,8 +89,8 @@ installation ~50 s) both worked.
 
 - WiC64 Status shows the TLS engine of the last HTTPS connection ("ESP TLS (BIO)"
   or "wolfSSL" on the CPU); before the first connection it says "wolfSSL".
-- C64U B2RM1 has not run on a C64U yet. If in doubt, use Beta 2 by
-  TheRealWanderer (also on the releases page).
+- C64U B2RM1 and B3 have not run on a C64U yet. For firmware 1.1.0, if in doubt,
+  use Beta 2 by TheRealWanderer (also on the releases page).
 
 ## Build
 
@@ -97,7 +107,9 @@ On macOS arm64 this produced the tested CFW byte for byte (sha256
 (commit `c8fc5f64`): `python3 esp/build.py wic64 --work-dir esp-build`, then
 `build.py … --esp-app esp-build/WiC64_ESP.ESP`.
 
-**C64U** (`c64u/`, Ubuntu 24.04 x86_64 or WSL2): `./setup.sh`, then
+**C64U, firmware 1.2.1** (`c64u121/`, macOS arm64): see `c64u121/README.md`.
+
+**C64U, firmware 1.1.0** (`c64u/`, Ubuntu 24.04 x86_64 or WSL2): `./setup.sh`, then
 `./build.sh all`. See `c64u/README.md`. Use a Linux file system (ext4):
 `esp/setup.py` hashes the ESP-IDF tree including the executable bit, so a
 share that marks every file executable fails the check. On a Mac with Apple
@@ -135,8 +147,9 @@ original packages.
 
 GPL-3.0-or-later (see `LICENSE`). Third-party parts keep their licences:
 `u64e2/licenses/`, `u64e2/NOTICES.txt`, `c64u/LICENSES/`,
-`c64u/THIRD_PARTY_NOTICES.txt`. Based on the 1541 Ultimate firmware by
-Gideon Zweijtzer; uses wolfSSL, mbedTLS, ESP-IDF, lwIP, FreeRTOS and the
+`c64u/THIRD_PARTY_NOTICES.txt`, `c64u121/licenses/`, `c64u121/NOTICES.txt`.
+Based on the 1541 Ultimate firmware by Gideon Zweijtzer; `c64u121/` builds on
+[jusii/prkl_ultimate](https://github.com/jusii/prkl_ultimate); uses wolfSSL, mbedTLS, ESP-IDF, lwIP, FreeRTOS and the
 WiC64 API. `mister/`: the C64 core is MiSTer-devel/C64_MiSTer
 (GPL-2.0-or-later); with our patch the built core is under GPL-3.0.
 
@@ -144,12 +157,12 @@ WiC64 API. `mister/`: the C64 core is MiSTer-devel/C64_MiSTer
 
 # WiC64 für Ultimate 64 (Elite II und erste Generation), C64 Ultimate und MiSTer
 
-WiC64-Emulation als RAM-CFW für die **Ultimate 64 Elite II** (Firmware 3.15)
-und den **Commodore C64 Ultimate** (Firmware 1.1.0). Programme auf dem C64
-sehen am Userport ein WiC64; HTTP und HTTPS laufen über LAN oder WLAN der
+WiC64-Emulation als RAM-CFW für den **Ultimate 64 Elite II** (Firmware 3.15)
+und den **Commodore C64 Ultimate** (Firmware 1.1.0 und 1.2.1). Programme auf dem C64
+sehen am Userport ein WiC64; HTTP und HTTPS laufen über LAN oder WLAN des
 Ultimate. HTTPS übernimmt eine App auf dem ESP32-S3 des WLAN-Moduls.
 Seit dem 15.11.2026 gibt es auch eine Fassung für den **Ultimate 64 der ersten
-Generation** (Nios II, Firmware 3.15a); dort rechnet die Ultimate TLS selbst (`u64i/`).
+Generation** (Nios II, Firmware 3.15a); dort rechnet der Ultimate TLS selbst (`u64i/`).
 Seit dem 20.11.2026 gibt es auch eine WiC64 für den **C64-Kern des MiSTer**
 (`mister/`): eine kleine Brücke im Kern reicht den Userport an einen Dienst
 auf dem MiSTer-Linux weiter, ohne Zusatzhardware.
@@ -167,6 +180,7 @@ nach dem Befehlssatz der WiC64-Firmware 2.4.4 und den PORT64-Erweiterungen.
 |---|---|---|---|
 | `u64e2/` | Ultimate 64 Elite II, Firmware 3.15 | **B5RM3** (Beta 5 + Änderungen unten) | auf macOS arm64 gebaut, am Gerät getestet |
 | `u64i/` | Ultimate 64 / Elite, **erste Generation** (Nios II), Firmware 3.15a | **B5RM3** (Patch gegen Gideon 3.15a + `u64e2/`) | auf macOS arm64 gebaut, am Gerät getestet (LAN, WLAN) |
+| `c64u121/` | C64 Ultimate, **Firmware 1.2.1** | **B3**, Testversion (Portierung der B5RM3) | auf macOS arm64 gebaut, auf einem Ultimate 64 Elite II mit Commodores Firmware 1.2.1 getestet (LAN, WLAN), **nicht am C64U getestet** (kein Gerät) |
 | `c64u/` | C64 Ultimate, Firmware 1.1.0 | **B2RM1** (Beta 2 + `WOLFSSL_ALT_CERT_CHAINS` + Reset-Fix) | gebaut (Ubuntu 24.04 x86_64), **nicht am C64U getestet** (kein Gerät) |
 | `mister/` | MiSTer, C64-Kern (MiSTer-devel C64_MiSTer 88354ba) | **1.1** (Kern-Patch + Brücke + Linux-Dienst, Downloader-Datenbank) | am Gerät und von Forum64-Nutzern getestet |
 | `tests/` | Testprogramme (64tass) und Telnet-Helfer | | |
@@ -174,10 +188,21 @@ nach dem Befehlssatz der WiC64-Firmware 2.4.4 und den PORT64-Erweiterungen.
 **Download** (fertiges Paket: CFW, ESP-App, Wiederherstellung, Control Center):
 - https://retro-modern.net/downloads.html#wic64
 - GitHub-Releases: https://github.com/Retro-Modern/WiC64-Ultimate/releases
-  (`u64e2-…` für die Elite II, `u64i-…` für die erste Generation,
+  (`u64e2-…` für den Elite II, `u64i-…` für die erste Generation,
   `c64u-…` für den C64 Ultimate, `mister-…` für den MiSTer)
 
 Diskussion: https://www.forum64.de/index.php?thread/167059/
+
+### C64U B3 (Firmware 1.2.1)
+
+- B2RM1 und Beta 2 laufen nur mit Firmware 1.1.0. Für 1.2.1 gibt es B3, und B3 läuft
+  nur mit 1.2.1.
+- HTTPS braucht unsere App im WLAN-Modul. B3 bietet die Installation beim ersten Start
+  an (einmal je Laden). Die Original-App 1.14 für den Rückweg liegt bei.
+- WiC64-Einstellungen gelten bis zum Ausschalten. In den Flash des Rechners schreibt B3
+  nichts.
+- Commodores ROMs liegen nicht bei, B3 benutzt die schon geladenen.
+- Mit Kernals für Parallelkabel wie DolphinDOS meldet das Control Center „NOT FOUND“.
 
 ### Änderungen gegenüber Beta 5 (U64E2)
 
@@ -221,8 +246,8 @@ Installation ~50 s) liefen.
 
 - WiC64 Status zeigt den TLS-Weg der letzten HTTPS-Verbindung („ESP TLS (BIO)“
   oder „wolfSSL“ auf der CPU); vor der ersten Verbindung steht dort „wolfSSL“.
-- C64U B2RM1 ist noch nie auf einem C64U gelaufen. Im Zweifel Beta 2 von
-  TheRealWanderer nehmen (liegt ebenfalls bei den Releases).
+- C64U B2RM1 und B3 sind noch nie auf einem C64U gelaufen. Für Firmware 1.1.0 im
+  Zweifel Beta 2 von TheRealWanderer nehmen (liegt ebenfalls bei den Releases).
 
 ## Bauen
 
@@ -239,7 +264,9 @@ Auf macOS arm64 kam dabei bytegleich die getestete CFW heraus (sha256
 `python3 esp/build.py wic64 --work-dir esp-build`, danach
 `build.py … --esp-app esp-build/WiC64_ESP.ESP`.
 
-**C64U** (`c64u/`, Ubuntu 24.04 x86_64 oder WSL2): `./setup.sh`, dann
+**C64U, Firmware 1.2.1** (`c64u121/`, macOS arm64): siehe `c64u121/README.md`.
+
+**C64U, Firmware 1.1.0** (`c64u/`, Ubuntu 24.04 x86_64 oder WSL2): `./setup.sh`, dann
 `./build.sh all`. Siehe `c64u/README.md`. Nur auf einem Linux-Dateisystem
 (ext4) bauen: `esp/setup.py` prüft den ESP-IDF-Baum samt Ausführbar-Bit,
 auf einer Freigabe, die jede Datei ausführbar macht, scheitert die Prüfung.
@@ -278,7 +305,8 @@ Programmdatei bei.
 
 GPL-3.0-or-later (siehe `LICENSE`). Fremdteile behalten ihre Lizenzen:
 `u64e2/licenses/`, `u64e2/NOTICES.txt`, `c64u/LICENSES/`,
-`c64u/THIRD_PARTY_NOTICES.txt`. Grundlage ist die 1541-Ultimate-Firmware von
-Gideon Zweijtzer; verwendet werden wolfSSL, mbedTLS, ESP-IDF, lwIP, FreeRTOS
+`c64u/THIRD_PARTY_NOTICES.txt`, `c64u121/licenses/`, `c64u121/NOTICES.txt`.
+Grundlage ist die 1541-Ultimate-Firmware von Gideon Zweijtzer; `c64u121/` baut auf
+[jusii/prkl_ultimate](https://github.com/jusii/prkl_ultimate) auf; verwendet werden wolfSSL, mbedTLS, ESP-IDF, lwIP, FreeRTOS
 und die WiC64-API. `mister/`: Der C64-Kern ist MiSTer-devel/C64_MiSTer
 (GPL-2.0-or-later); mit unserem Patch steht der gebaute Kern unter der GPL-3.0.
