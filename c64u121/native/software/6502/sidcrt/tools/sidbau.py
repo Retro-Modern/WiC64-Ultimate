@@ -74,6 +74,8 @@ def zeichen(c, enc):
         return n
     if n <= 0x5d and n != 0x5c:     # wie 64tass ohne -a: A-Z wird 1-26
         return n - 0x40
+    if 0x61 <= n <= 0x7a:           # a-z wird $41-$5a (gegen 64tass geprueft)
+        return n - 0x20
     raise Fehler("Zeichen %r hat keinen Bildschirmcode" % c)
 
 

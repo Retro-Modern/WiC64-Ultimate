@@ -1,7 +1,7 @@
 # WiC64 for Ultimate 64 (Elite II and first generation), C64 Ultimate and MiSTer
 
 WiC64 emulation as a RAM custom firmware (CFW) for the **Ultimate 64 Elite II**
-(firmware 3.15) and the **Commodore C64 Ultimate** (firmware 1.1.0 and 1.2.1). Programs
+(firmware 3.15 and 3.16) and the **Commodore C64 Ultimate** (firmware 1.1.0 and 1.2.1). Programs
 on the C64 see a WiC64 on the user port; HTTP and HTTPS run over the
 Ultimate's LAN or WLAN. HTTPS is handled by an app on the ESP32-S3 WLAN module.
 Since 15 Nov 2026 there is also a port for the **first-generation Ultimate 64**
@@ -19,14 +19,14 @@ WiC64 firmware 2.4.4 command set and the PORT64 extensions.
 
 *Deutsch weiter unten.*
 
-> **Firmware 3.16:** B5RM3 only runs with firmware 3.15 and 3.15a. The 3.16 update also
-> replaces our app in the WLAN module, which HTTPS needs. If you use WiC64 on an Elite II,
-> please hold off updating; a version for 3.16 is in the works.
+> **Elite II, which version?** Firmware 3.16: **B6**. Firmware 3.15 or 3.15a: **B5RM3**.
+> Neither runs with the other firmware.
 
 ## Status
 
 | Folder | Device | Version | State |
 |---|---|---|---|
+| `u64e2-316/` | Ultimate 64 Elite II, **firmware 3.16** | **B6** (port of B5RM3) | built on macOS arm64, tested on hardware (LAN, WLAN) |
 | `u64e2/` | Ultimate 64 Elite II, firmware 3.15/3.15a (**not 3.16**) | **B5RM3** (Beta 5 + changes below) | built on macOS arm64, tested on hardware |
 | `u64i/` | Ultimate 64 / Elite, **first generation** (Nios II), firmware 3.15a | **B5RM3** (patch against Gideon 3.15a + `u64e2/`) | built on macOS arm64, tested on hardware (LAN, WLAN) |
 | `c64u121/` | C64 Ultimate, **firmware 1.2.1** | **B3**, test version (port of B5RM3) | built on macOS arm64, tested on an Ultimate 64 Elite II running Commodore's firmware 1.2.1 (LAN, WLAN), **not tested on a C64U** (no device here) |
@@ -41,6 +41,16 @@ WiC64 firmware 2.4.4 command set and the PORT64 extensions.
   `c64u-…` for the C64 Ultimate, `mister-…` for the MiSTer)
 
 Discussion (German): https://www.forum64.de/index.php?thread/167059/
+
+### U64E2 B6 (firmware 3.16)
+
+- Based on Gideon's firmware 3.16 (`a7c16e895`), with the WiC64 changes from B5RM3.
+- The 3.16 update replaces our app in the WLAN module. B6 offers a new one, based on the
+  app of firmware 3.16, on the first start (once per load). The original app 1.36 is
+  included for going back. Without our app the Ultimate does HTTPS itself, which is very
+  slow, and over WLAN some connections fail.
+- No BASIC ROM is included any more, the SID player uses the one selected on the Ultimate.
+- The Control Center reports "NOT FOUND" with parallel cable Kernals such as DolphinDOS.
 
 ### C64U B3 (firmware 1.2.1)
 
@@ -111,6 +121,8 @@ On macOS arm64 this produced the tested CFW byte for byte (sha256
 (commit `c8fc5f64`): `python3 esp/build.py wic64 --work-dir esp-build`, then
 `build.py … --esp-app esp-build/WiC64_ESP.ESP`.
 
+**U64E2, firmware 3.16** (`u64e2-316/`, macOS arm64): see `u64e2-316/README.md`.
+
 **C64U, firmware 1.2.1** (`c64u121/`, macOS arm64): see `c64u121/README.md`.
 
 **C64U, firmware 1.1.0** (`c64u/`, Ubuntu 24.04 x86_64 or WSL2): `./setup.sh`, then
@@ -150,7 +162,7 @@ original packages.
 ## Licence
 
 GPL-3.0-or-later (see `LICENSE`). Third-party parts keep their licences:
-`u64e2/licenses/`, `u64e2/NOTICES.txt`, `c64u/LICENSES/`,
+`u64e2/licenses/`, `u64e2/NOTICES.txt`, `u64e2-316/licenses/`, `u64e2-316/NOTICES.txt`, `c64u/LICENSES/`,
 `c64u/THIRD_PARTY_NOTICES.txt`, `c64u121/licenses/`, `c64u121/NOTICES.txt`.
 Based on the 1541 Ultimate firmware by Gideon Zweijtzer; `c64u121/` builds on
 [jusii/prkl_ultimate](https://github.com/jusii/prkl_ultimate); uses wolfSSL, mbedTLS, ESP-IDF, lwIP, FreeRTOS and the
@@ -161,7 +173,7 @@ WiC64 API. `mister/`: the C64 core is MiSTer-devel/C64_MiSTer
 
 # WiC64 für Ultimate 64 (Elite II und erste Generation), C64 Ultimate und MiSTer
 
-WiC64-Emulation als RAM-CFW für den **Ultimate 64 Elite II** (Firmware 3.15)
+WiC64-Emulation als RAM-CFW für den **Ultimate 64 Elite II** (Firmware 3.15 und 3.16)
 und den **Commodore C64 Ultimate** (Firmware 1.1.0 und 1.2.1). Programme auf dem C64
 sehen am Userport ein WiC64; HTTP und HTTPS laufen über LAN oder WLAN des
 Ultimate. HTTPS übernimmt eine App auf dem ESP32-S3 des WLAN-Moduls.
@@ -178,14 +190,14 @@ seinen letzten Fassungen (U64E2 Beta 5, C64U Beta 2) pflegt
 Die MiSTer-Fassung (`mister/`) ist eine eigene Nachbildung von Retro-Modern
 nach dem Befehlssatz der WiC64-Firmware 2.4.4 und den PORT64-Erweiterungen.
 
-> **Firmware 3.16:** B5RM3 läuft nur mit Firmware 3.15 und 3.15a. Das Update auf 3.16
-> ersetzt außerdem unsere App im WLAN-Modul, die für HTTPS gebraucht wird. Wer WiC64 auf dem
-> Elite II nutzt, wartet mit dem Update bitte noch, eine Fassung für 3.16 ist in Arbeit.
+> **Elite II, welche Fassung?** Firmware 3.16: **B6**. Firmware 3.15 oder 3.15a: **B5RM3**.
+> Mit der jeweils anderen Firmware laufen sie nicht.
 
 ## Stand
 
 | Ordner | Gerät | Fassung | Zustand |
 |---|---|---|---|
+| `u64e2-316/` | Ultimate 64 Elite II, **Firmware 3.16** | **B6** (Portierung der B5RM3) | auf macOS arm64 gebaut, am Gerät getestet (LAN, WLAN) |
 | `u64e2/` | Ultimate 64 Elite II, Firmware 3.15/3.15a (**nicht 3.16**) | **B5RM3** (Beta 5 + Änderungen unten) | auf macOS arm64 gebaut, am Gerät getestet |
 | `u64i/` | Ultimate 64 / Elite, **erste Generation** (Nios II), Firmware 3.15a | **B5RM3** (Patch gegen Gideon 3.15a + `u64e2/`) | auf macOS arm64 gebaut, am Gerät getestet (LAN, WLAN) |
 | `c64u121/` | C64 Ultimate, **Firmware 1.2.1** | **B3**, Testversion (Portierung der B5RM3) | auf macOS arm64 gebaut, auf einem Ultimate 64 Elite II mit Commodores Firmware 1.2.1 getestet (LAN, WLAN), **nicht am C64U getestet** (kein Gerät) |
@@ -200,6 +212,16 @@ nach dem Befehlssatz der WiC64-Firmware 2.4.4 und den PORT64-Erweiterungen.
   `c64u-…` für den C64 Ultimate, `mister-…` für den MiSTer)
 
 Diskussion: https://www.forum64.de/index.php?thread/167059/
+
+### U64E2 B6 (Firmware 3.16)
+
+- Grundlage ist Gideons Firmware 3.16 (`a7c16e895`) mit den WiC64-Änderungen aus B5RM3.
+- Das Update auf 3.16 ersetzt unsere App im WLAN-Modul. B6 bietet beim ersten Start eine
+  neue an, auf dem Stand der App aus Firmware 3.16 (einmal je Laden). Die Original-App 1.36
+  für den Rückweg liegt bei. Ohne unsere App rechnet der Ultimate HTTPS selbst, das ist
+  sehr langsam, und über WLAN klappt nicht jede Verbindung.
+- Das BASIC-ROM liegt nicht mehr bei, der SID-Player benutzt das auf dem Ultimate eingestellte.
+- Mit Kernals für Parallelkabel wie DolphinDOS meldet das Control Center „NOT FOUND“.
 
 ### C64U B3 (Firmware 1.2.1)
 
@@ -272,6 +294,8 @@ Auf macOS arm64 kam dabei bytegleich die getestete CFW heraus (sha256
 `python3 esp/build.py wic64 --work-dir esp-build`, danach
 `build.py … --esp-app esp-build/WiC64_ESP.ESP`.
 
+**U64E2, Firmware 3.16** (`u64e2-316/`, macOS arm64): siehe `u64e2-316/README.md`.
+
 **C64U, Firmware 1.2.1** (`c64u121/`, macOS arm64): siehe `c64u121/README.md`.
 
 **C64U, Firmware 1.1.0** (`c64u/`, Ubuntu 24.04 x86_64 oder WSL2): `./setup.sh`, dann
@@ -312,7 +336,7 @@ Programmdatei bei.
 ## Lizenz
 
 GPL-3.0-or-later (siehe `LICENSE`). Fremdteile behalten ihre Lizenzen:
-`u64e2/licenses/`, `u64e2/NOTICES.txt`, `c64u/LICENSES/`,
+`u64e2/licenses/`, `u64e2/NOTICES.txt`, `u64e2-316/licenses/`, `u64e2-316/NOTICES.txt`, `c64u/LICENSES/`,
 `c64u/THIRD_PARTY_NOTICES.txt`, `c64u121/licenses/`, `c64u121/NOTICES.txt`.
 Grundlage ist die 1541-Ultimate-Firmware von Gideon Zweijtzer; `c64u121/` baut auf
 [jusii/prkl_ultimate](https://github.com/jusii/prkl_ultimate) auf; verwendet werden wolfSSL, mbedTLS, ESP-IDF, lwIP, FreeRTOS
