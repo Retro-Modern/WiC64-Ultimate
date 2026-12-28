@@ -5,7 +5,7 @@ WiC64 emulation as a RAM custom firmware (CFW) for the **Ultimate 64 Elite II**
 on the C64 see a WiC64 on the user port; HTTP and HTTPS run over the
 Ultimate's LAN or WLAN. HTTPS is handled by an app on the ESP32-S3 WLAN module.
 Since 15 Nov 2026 there is also a port for the **first-generation Ultimate 64**
-(Nios II, firmware 3.15a); there TLS runs on the Ultimate's CPU (`u64i/`).
+(Nios II, firmware 3.15a or 3.16); there TLS runs on the Ultimate's CPU (`u64i/`).
 Since 20 Nov 2026 there is also a WiC64 for the **MiSTer C64 core** (`mister/`):
 a small bridge in the core passes the user port to a service on MiSTer Linux,
 no extra hardware.
@@ -28,7 +28,7 @@ WiC64 firmware 2.4.4 command set and the PORT64 extensions.
 |---|---|---|---|
 | `u64e2-316/` | Ultimate 64 Elite II, **firmware 3.16** | **B6** (port of B5RM3) | built on macOS arm64, tested on hardware (LAN, WLAN) |
 | `u64e2/` | Ultimate 64 Elite II, firmware 3.15/3.15a (**not 3.16**) | **B5RM3** (Beta 5 + changes below) | built on macOS arm64, tested on hardware |
-| `u64i/` | Ultimate 64 / Elite, **first generation** (Nios II), firmware 3.15a | **B5RM3** (patch against Gideon 3.15a + `u64e2/`) | built on macOS arm64, tested on hardware (LAN, WLAN) |
+| `u64i/` | Ultimate 64 / Elite, **first generation** (Nios II), firmware 3.15a or 3.16 | **B5RM3** (patch against Gideon 3.15a + `u64e2/`) | built on macOS arm64, tested on hardware (LAN, WLAN) |
 | `c64u121/` | C64 Ultimate, **firmware 1.2.1** | **B3**, test version (port of B5RM3) | built on macOS arm64, tested on an Ultimate 64 Elite II running Commodore's firmware 1.2.1 (LAN, WLAN), **not tested on a C64U** (no device here) |
 | `c64u/` | C64 Ultimate, firmware 1.1.0 | **B2RM1** (Beta 2 + `WOLFSSL_ALT_CERT_CHAINS` + reset fix) | built (Ubuntu 24.04 x86_64), **not tested on a C64U** (no device here) |
 | `mister/` | MiSTer, C64 core (MiSTer-devel C64_MiSTer 88354ba) | **1.1** (core patch + bridge + Linux service, Downloader database) | tested on hardware and by Forum64 users |
@@ -177,7 +177,7 @@ und den **Commodore C64 Ultimate** (Firmware 1.1.0 und 1.2.1). Programme auf dem
 sehen am Userport ein WiC64; HTTP und HTTPS laufen über LAN oder WLAN des
 Ultimate. HTTPS übernimmt eine App auf dem ESP32-S3 des WLAN-Moduls.
 Seit dem 15.11.2026 gibt es auch eine Fassung für den **Ultimate 64 der ersten
-Generation** (Nios II, Firmware 3.15a); dort rechnet der Ultimate TLS selbst (`u64i/`).
+Generation** (Nios II, Firmware 3.15a oder 3.16); dort rechnet der Ultimate TLS selbst (`u64i/`).
 Seit dem 20.11.2026 gibt es auch eine WiC64 für den **C64-Kern des MiSTer**
 (`mister/`): eine kleine Brücke im Kern reicht den Userport an einen Dienst
 auf dem MiSTer-Linux weiter, ohne Zusatzhardware.
@@ -198,7 +198,7 @@ nach dem Befehlssatz der WiC64-Firmware 2.4.4 und den PORT64-Erweiterungen.
 |---|---|---|---|
 | `u64e2-316/` | Ultimate 64 Elite II, **Firmware 3.16** | **B6** (Portierung der B5RM3) | auf macOS arm64 gebaut, am Gerät getestet (LAN, WLAN) |
 | `u64e2/` | Ultimate 64 Elite II, Firmware 3.15/3.15a (**nicht 3.16**) | **B5RM3** (Beta 5 + Änderungen unten) | auf macOS arm64 gebaut, am Gerät getestet |
-| `u64i/` | Ultimate 64 / Elite, **erste Generation** (Nios II), Firmware 3.15a | **B5RM3** (Patch gegen Gideon 3.15a + `u64e2/`) | auf macOS arm64 gebaut, am Gerät getestet (LAN, WLAN) |
+| `u64i/` | Ultimate 64 / Elite, **erste Generation** (Nios II), Firmware 3.15a oder 3.16 | **B5RM3** (Patch gegen Gideon 3.15a + `u64e2/`) | auf macOS arm64 gebaut, am Gerät getestet (LAN, WLAN) |
 | `c64u121/` | C64 Ultimate, **Firmware 1.2.1** | **B3**, Testversion (Portierung der B5RM3) | auf macOS arm64 gebaut, auf einem Ultimate 64 Elite II mit Commodores Firmware 1.2.1 getestet (LAN, WLAN), **nicht am C64U getestet** (kein Gerät) |
 | `c64u/` | C64 Ultimate, Firmware 1.1.0 | **B2RM1** (Beta 2 + `WOLFSSL_ALT_CERT_CHAINS` + Reset-Fix) | gebaut (Ubuntu 24.04 x86_64), **nicht am C64U getestet** (kein Gerät) |
 | `mister/` | MiSTer, C64-Kern (MiSTer-devel C64_MiSTer 88354ba) | **1.1** (Kern-Patch + Brücke + Linux-Dienst, Downloader-Datenbank) | am Gerät und von Forum64-Nutzern getestet |
