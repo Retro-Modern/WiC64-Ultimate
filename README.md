@@ -19,11 +19,15 @@ WiC64 firmware 2.4.4 command set and the PORT64 extensions.
 
 *Deutsch weiter unten.*
 
+> **Firmware 3.16:** B5RM3 only runs with firmware 3.15 and 3.15a. The 3.16 update also
+> replaces our app in the WLAN module, which HTTPS needs. If you use WiC64 on an Elite II,
+> please hold off updating; a version for 3.16 is in the works.
+
 ## Status
 
 | Folder | Device | Version | State |
 |---|---|---|---|
-| `u64e2/` | Ultimate 64 Elite II, firmware 3.15 | **B5RM3** (Beta 5 + changes below) | built on macOS arm64, tested on hardware |
+| `u64e2/` | Ultimate 64 Elite II, firmware 3.15/3.15a (**not 3.16**) | **B5RM3** (Beta 5 + changes below) | built on macOS arm64, tested on hardware |
 | `u64i/` | Ultimate 64 / Elite, **first generation** (Nios II), firmware 3.15a | **B5RM3** (patch against Gideon 3.15a + `u64e2/`) | built on macOS arm64, tested on hardware (LAN, WLAN) |
 | `c64u121/` | C64 Ultimate, **firmware 1.2.1** | **B3**, test version (port of B5RM3) | built on macOS arm64, tested on an Ultimate 64 Elite II running Commodore's firmware 1.2.1 (LAN, WLAN), **not tested on a C64U** (no device here) |
 | `c64u/` | C64 Ultimate, firmware 1.1.0 | **B2RM1** (Beta 2 + `WOLFSSL_ALT_CERT_CHAINS` + reset fix) | built (Ubuntu 24.04 x86_64), **not tested on a C64U** (no device here) |
@@ -174,11 +178,15 @@ seinen letzten Fassungen (U64E2 Beta 5, C64U Beta 2) pflegt
 Die MiSTer-Fassung (`mister/`) ist eine eigene Nachbildung von Retro-Modern
 nach dem Befehlssatz der WiC64-Firmware 2.4.4 und den PORT64-Erweiterungen.
 
+> **Firmware 3.16:** B5RM3 läuft nur mit Firmware 3.15 und 3.15a. Das Update auf 3.16
+> ersetzt außerdem unsere App im WLAN-Modul, die für HTTPS gebraucht wird. Wer WiC64 auf dem
+> Elite II nutzt, wartet mit dem Update bitte noch, eine Fassung für 3.16 ist in Arbeit.
+
 ## Stand
 
 | Ordner | Gerät | Fassung | Zustand |
 |---|---|---|---|
-| `u64e2/` | Ultimate 64 Elite II, Firmware 3.15 | **B5RM3** (Beta 5 + Änderungen unten) | auf macOS arm64 gebaut, am Gerät getestet |
+| `u64e2/` | Ultimate 64 Elite II, Firmware 3.15/3.15a (**nicht 3.16**) | **B5RM3** (Beta 5 + Änderungen unten) | auf macOS arm64 gebaut, am Gerät getestet |
 | `u64i/` | Ultimate 64 / Elite, **erste Generation** (Nios II), Firmware 3.15a | **B5RM3** (Patch gegen Gideon 3.15a + `u64e2/`) | auf macOS arm64 gebaut, am Gerät getestet (LAN, WLAN) |
 | `c64u121/` | C64 Ultimate, **Firmware 1.2.1** | **B3**, Testversion (Portierung der B5RM3) | auf macOS arm64 gebaut, auf einem Ultimate 64 Elite II mit Commodores Firmware 1.2.1 getestet (LAN, WLAN), **nicht am C64U getestet** (kein Gerät) |
 | `c64u/` | C64 Ultimate, Firmware 1.1.0 | **B2RM1** (Beta 2 + `WOLFSSL_ALT_CERT_CHAINS` + Reset-Fix) | gebaut (Ubuntu 24.04 x86_64), **nicht am C64U getestet** (kein Gerät) |
