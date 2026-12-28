@@ -26,8 +26,8 @@ Installation
    Danach WiC64 noch einmal starten. Das Angebot kommt auch, wenn die
    App von B5 schon im WLAN-Modul steckt: B6 bringt eine neuere mit.
    Gefragt wird nur einmal. Wer "No" gewählt hat, schaltet aus und
-   ein, lädt die CFW neu und startet WiC64. Ohne die App ist HTTPS
-   sehr langsam, und über WLAN klappt nicht jede Verbindung.
+   ein, lädt die CFW neu und startet WiC64. HTTPS braucht die App,
+   ohne sie geht nur HTTP.
 
 U64E2_ESP_WIC64.ESP ist dieselbe App zum Aufspielen von Hand ("Flash
 into ESP32" im Dateibrowser), falls das Angebot nicht erscheint.
@@ -81,8 +81,7 @@ Installation
    WiC64 again. The offer also appears if the WLAN module already holds
    the app of B5: B6 comes with a newer one. You are only asked once.
    If you answered "No", switch off and on, load the CFW again and start
-   WiC64. Without the app HTTPS is very slow, and over WLAN some
-   connections fail.
+   WiC64. HTTPS needs the app, without it only HTTP works.
 
 U64E2_ESP_WIC64.ESP is the same app for installing by hand ("Flash into
 ESP32" in the file browser) in case the offer does not appear.

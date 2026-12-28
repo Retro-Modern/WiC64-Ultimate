@@ -47,8 +47,7 @@ Discussion (German): https://www.forum64.de/index.php?thread/167059/
 - Based on Gideon's firmware 3.16 (`a7c16e895`), with the WiC64 changes from B5RM3.
 - The 3.16 update replaces our app in the WLAN module. B6 offers a new one, based on the
   app of firmware 3.16, on the first start (once per load). The original app 1.36 is
-  included for going back. Without our app the Ultimate does HTTPS itself, which is very
-  slow, and over WLAN some connections fail.
+  included for going back. HTTPS needs our app, without it only HTTP works.
 - No BASIC ROM is included any more, the SID player uses the one selected on the Ultimate.
 - The Control Center reports "NOT FOUND" with parallel cable Kernals such as DolphinDOS.
 
@@ -218,8 +217,7 @@ Diskussion: https://www.forum64.de/index.php?thread/167059/
 - Grundlage ist Gideons Firmware 3.16 (`a7c16e895`) mit den WiC64-Änderungen aus B5RM3.
 - Das Update auf 3.16 ersetzt unsere App im WLAN-Modul. B6 bietet beim ersten Start eine
   neue an, auf dem Stand der App aus Firmware 3.16 (einmal je Laden). Die Original-App 1.36
-  für den Rückweg liegt bei. Ohne unsere App rechnet der Ultimate HTTPS selbst, das ist
-  sehr langsam, und über WLAN klappt nicht jede Verbindung.
+  für den Rückweg liegt bei. HTTPS braucht unsere App, ohne sie geht nur HTTP.
 - Das BASIC-ROM liegt nicht mehr bei, der SID-Player benutzt das auf dem Ultimate eingestellte.
 - Mit Kernals für Parallelkabel wie DolphinDOS meldet das Control Center „NOT FOUND“.
 
