@@ -1,4 +1,4 @@
-WiC64 for the MiSTer C64 core - version 1.2 (2026-11-29)
+WiC64 for the MiSTer C64 core - version 1.3 (2027-01-01)
 Retro-Modern - https://retro-modern.net
 
 A WiC64 on the user port of the MiSTer C64 core, no extra hardware. The
@@ -12,8 +12,8 @@ and bug reports to Retro-Modern, not to the WiC64 team.
 
 CONTENTS
 
-  _Computer/C64_WiC64_20261120.rbf   C64 core with WiC64 (MiSTer-devel
-                                     C64_MiSTer as of 2026-10-29)
+  _Computer/C64_WiC64_20270101.rbf   C64 core with WiC64 (MiSTer-devel
+                                     C64_MiSTer as of 2026-12-18)
   Scripts/.config/wic64/wic64d.py    the service (Python 3, part of
                                      MiSTer Linux)
   Scripts/wic64_einrichten.sh        set up and start the service
@@ -43,6 +43,13 @@ radio and programs), or the WiC64 Control Center.
 
 Remove: Scripts > wic64_entfernen. Delete the core and Scripts/.config/wic64
 by hand if you like.
+
+From 1.2 to 1.3: only the core is new, based on the MiSTer core as of
+2026-12-18. It brings corrected NTSC VIC-II timing and sprite 0 (no more
+flicker in River Raid), SID noise no longer staying silent after the test
+bit, writes to $0000/$0001 as on a real C64, and the letters in the demo
+"Conclusion". Copy the new package (or run update_all) and load the new
+core; the old C64_WiC64_20261120.rbf can be deleted.
 
 From 1.1 to 1.2: copy the new package (or run update_all), then restart
 the MiSTer or run wic64_einrichten once, so the new service is running.

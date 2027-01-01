@@ -26,7 +26,7 @@ C64 (CIA 2: PB0-7, PA2, PC2, FLAG2)
 | `bauen.sh`, `bau.ps1` | Bau auf einem Windows-Rechner mit Quartus Lite 17.0 (per SSH) |
 | `paket.py`, `paket/` | baut das Paket `dist/WiC64_MiSTer_<Fassung>.zip` |
 
-Kern-Stand: MiSTer-devel/C64_MiSTer `88354ba` (29.10.2026).
+Kern-Stand: MiSTer-devel/C64_MiSTer `ba3d793` (18.12.2026).
 
 ## Leitung FPGA ↔ Linux
 

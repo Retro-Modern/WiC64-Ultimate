@@ -1,4 +1,4 @@
-WiC64 fuer den C64-Kern des MiSTer - Fassung 1.2 (29.11.2026)
+WiC64 fuer den C64-Kern des MiSTer - Fassung 1.3 (01.01.2027)
 Retro-Modern - https://retro-modern.net
 
 Eine WiC64 am Userport des MiSTer-C64-Kerns, ohne Zusatzhardware. Der Kern
@@ -12,8 +12,8 @@ bitte an Retro-Modern, nicht an das WiC64-Team.
 
 INHALT
 
-  _Computer/C64_WiC64_20261120.rbf   C64-Kern mit WiC64 (MiSTer-devel
-                                     C64_MiSTer, Stand 29.10.2026)
+  _Computer/C64_WiC64_20270101.rbf   C64-Kern mit WiC64 (MiSTer-devel
+                                     C64_MiSTer, Stand 18.12.2026)
   Scripts/.config/wic64/wic64d.py    der Dienst (Python 3, liegt dem
                                      MiSTer-Linux bei)
   Scripts/wic64_einrichten.sh        Dienst eintragen und starten
@@ -45,6 +45,13 @@ SID-Radio und Programmen), oder das WiC64 Control Center.
 
 Entfernen: Scripts > wic64_entfernen. Kern und Ordner Scripts/.config/wic64
 dann von Hand loeschen, wenn gewuenscht.
+
+Von 1.2 auf 1.3: nur der Kern ist neu, auf dem Stand des MiSTer-Kerns vom
+18.12.2026. Neu darin: NTSC-Timing des VIC-II und Sprite 0 berichtigt (River
+Raid flackert nicht mehr), SID-Rauschen bleibt nach dem Test-Bit nicht mehr
+stumm, Schreibzugriffe auf $0000/$0001 wie am echten C64, Buchstaben in der
+Demo "Conclusion". Das neue Paket aufspielen (oder update_all) und den neuen
+Kern laden; der alte C64_WiC64_20261120.rbf kann weg.
 
 Von 1.1 auf 1.2: das neue Paket aufspielen (oder update_all), danach den
 MiSTer neu starten oder wic64_einrichten einmal starten, damit der neue

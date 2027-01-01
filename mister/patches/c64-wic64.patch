@@ -1,5 +1,5 @@
 diff --git a/c64.sv b/c64.sv
-index 99d3005..d784e5c 100644
+index 99d3005..cf24a33 100644
 --- a/c64.sv
 +++ b/c64.sv
 @@ -119,6 +119,7 @@ localparam CONF_STR = {
@@ -14,7 +14,7 @@ index 99d3005..d784e5c 100644
  	USER_OUT[0] = 1;
  	USER_OUT[1] = 1;
  
-+	// WiC64: Userport-Bruecke zum Dienst wic64d auf dem Linux-Teil (ttyS1)
++	// WiC64: user port bridge to the wic64d service on MiSTer Linux (ttyS1)
 +	if(wic64_on) begin
 +		pb_i      = wic64_pb_i;
 +		flag2_n_i = wic64_flag2_n;
