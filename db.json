@@ -1,7 +1,7 @@
 {
   "v": 1,
   "db_id": "retro-modern/wic64",
-  "timestamp": 1795974458,
+  "timestamp": 1798794758,
   "files": {
     "Scripts/wic64_einrichten.sh": {
       "hash": "af5c919cfb5c084bcc971f3ad037ac07",
@@ -18,10 +18,10 @@
       "size": 55412,
       "url": "https://raw.githubusercontent.com/Retro-Modern/WiC64-Ultimate/db/files/354e80d568f3764212f73cf93903623c/wic64d.py"
     },
-    "_Computer/C64_WiC64_20261120.rbf": {
-      "hash": "e195e3a6098eb73471a7db089b477fd6",
-      "size": 3977848,
-      "url": "https://raw.githubusercontent.com/Retro-Modern/WiC64-Ultimate/db/files/e195e3a6098eb73471a7db089b477fd6/C64_WiC64_20261120.rbf",
+    "_Computer/C64_WiC64_20270101.rbf": {
+      "hash": "015ca028c2a9f915ac2011e0e2dc0a27",
+      "size": 3968304,
+      "url": "https://raw.githubusercontent.com/Retro-Modern/WiC64-Ultimate/db/files/015ca028c2a9f915ac2011e0e2dc0a27/C64_WiC64_20270101.rbf",
       "tangle": [
         "retro-modern-c64-wic64"
       ]
